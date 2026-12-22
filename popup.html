@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>دستیار هوشمند اسکای‌روم</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="badge-dot" id="rec-dot"></span>
+      <h1>دستیار هوشمند اسکای‌روم</h1>
+    </div>
+    <button id="open-options" class="icon-btn" title="تنظیمات پیشرفته">⚙️</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-head">
+        <span>🎥 ضبط کلاس</span>
+        <span class="timer" id="rec-timer">00:00</span>
+      </div>
+      <div class="btn-row">
+        <button id="btn-rec-toggle" class="btn primary">شروع ضبط صدا و تصویر</button>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="chk-audio-only" />
+        <span>ضبط فقط صدا (حجم کمتر)</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span>🤖 اتوماسیون و حضور</span>
+      </div>
+      <label class="toggle-row">
+        <span>پاسخ خودکار کلیدواژه‌ای (حاضر، تست صدا...)</span>
+        <input type="checkbox" id="chk-auto-reply" />
+      </label>
+      <label class="toggle-row">
+        <span>پاسخ هوشمند با هوش مصنوعی (AI)</span>
+        <input type="checkbox" id="chk-ai-reply" />
+      </label>
+      <label class="toggle-row">
+        <span>حالت امن (تأیید قبل از ارسال پیام)</span>
+        <input type="checkbox" id="chk-safe-mode" />
+      </label>
+      <label class="toggle-row">
+        <span>حفظ اتصال تب (Keep-Alive)</span>
+        <input type="checkbox" id="chk-keep-alive" />
+      </label>
+      <label class="toggle-row">
+        <span>اتصال مجدد خودکار (Reconnect)</span>
+        <input type="checkbox" id="chk-auto-reconnect" />
+      </label>
+      <label class="toggle-row">
+        <span>هشدار صوتی و نوتیفیکیشن حضور/کوئیز</span>
+        <input type="checkbox" id="chk-alert" />
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span>⚡ ارسال سریع در چت</span>
+      </div>
+      <div class="quick-grid">
+        <button class="btn small quick-msg" data-msg="حاضر استاد">حاضر استاد</button>
+        <button class="btn small quick-msg" data-msg="بله استاد، صدا و تصویر واضحه">صدا واضحه</button>
+        <button class="btn small quick-msg" data-msg="سلام استاد، وقت بخیر">سلام استاد</button>
+        <button class="btn small quick-msg" data-msg="خسته نباشید استاد، ممنون">خسته نباشید</button>
+      </div>
+      <div class="btn-row">
+        <button id="btn-dom-picker" class="btn secondary small">🎯 تنظیم المان چت (DOM Picker)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span>📝 تاریخچه و خلاصه چت</span>
+        <span class="muted" id="chat-count">0 پیام</span>
+      </div>
+      <div class="btn-row">
+        <button id="btn-export-txt" class="btn secondary">دانلود TXT</button>
+        <button id="btn-export-json" class="btn secondary">دانلود JSON</button>
+      </div>
+      <div class="btn-row">
+        <button id="btn-ai-summary" class="btn primary">خلاصه با AI</button>
+        <button id="btn-clear-logs" class="btn danger">پاک کردن چت</button>
+      </div>
+      <div id="summary-box" class="summary-box hidden"></div>
+    </section>
+
+    <div id="status-msg" class="status-bar"></div>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

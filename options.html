@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>تنظیمات دستیار هوشمند اسکای‌روم</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header class="top">
+      <h1>⚙️ تنظیمات دستیار هوشمند اسکای‌روم</h1>
+      <p>پیکربندی پاسخ خودکار، هوش مصنوعی، هشدارها و اعلان تلگرام</p>
+    </header>
+
+    <section class="panel">
+      <h2>👤 اطلاعات دانشجو و هشدارها</h2>
+      <div class="grid-2">
+        <label>
+          نام یا نام خانوادگی شما (برای تشخیص صدا زدن در چت)
+          <input type="text" id="studentName" placeholder="مثلاً: حسین مسیحی" />
+        </label>
+        <label>
+          کول‌داون بین پاسخ‌های خودکار (ثانیه)
+          <input type="number" id="cooldownSec" min="5" max="600" />
+        </label>
+      </div>
+      <label>
+        کلیدواژه‌های هشدار (با ویرگول جدا کنید)
+        <input type="text" id="alertKeywords" />
+      </label>
+      <label>
+        کلیدواژه‌های تشخیص استاد/ارائه‌دهنده (با ویرگول جدا کنید)
+        <input type="text" id="professorKeywords" />
+      </label>
+      <div class="grid-2">
+        <label class="inline-check">
+          <input type="checkbox" id="keepAliveEnabled" />
+          <span>حفظ اتصال تب (Keep-Alive)</span>
+        </label>
+        <label class="inline-check">
+          <input type="checkbox" id="autoReconnectEnabled" />
+          <span>اتصال مجدد خودکار (Reconnect)</span>
+        </label>
+      </div>
+      <div class="grid-2">
+        <label>
+          حداقل تاخیر انسانی قبل از پاسخ (ثانیه)
+          <input type="number" id="replyDelayMinSec" min="1" max="30" />
+        </label>
+        <label>
+          حداکثر تاخیر انسانی قبل از پاسخ (ثانیه)
+          <input type="number" id="replyDelayMaxSec" min="1" max="60" />
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>🧠 تنظیمات هوش مصنوعی (برای پاسخ به سوالات استاد و خلاصه‌سازی)</h2>
+      <div class="grid-2">
+        <label>
+          ارائه‌دهنده AI
+          <select id="aiProvider">
+            <option value="gemini">Google Gemini API</option>
+            <option value="openai">OpenAI / سازگار با OpenAI</option>
+          </select>
+        </label>
+        <label>
+          نام مدل
+          <input type="text" id="aiModel" dir="ltr" placeholder="gemini-2.5-flash یا gpt-4o-mini" />
+        </label>
+      </div>
+      <label>
+        کلید API (ذخیره‌سازی فقط به صورت محلی در مرورگر شما)
+        <input type="password" id="aiApiKey" dir="ltr" placeholder="AIza... یا sk-..." />
+      </label>
+      <label>
+        آدرس Base URL (فقط برای OpenAI یا پروکسی‌های سازگار)
+        <input type="text" id="aiBaseUrl" dir="ltr" placeholder="https://api.openai.com/v1" />
+      </label>
+      <label>
+        دستورالعمل شخصیت (System Prompt)
+        <textarea id="aiSystemPrompt" rows="3"></textarea>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>💬 قوانین پاسخ خودکار کلیدواژه‌ای (JSON)</h2>
+      <p class="hint">می‌توانید قوانین را ویرایش یا قوانین جدید اضافه کنید.</p>
+      <textarea id="rulesJson" rows="10" dir="ltr"></textarea>
+    </section>
+
+    <section class="panel">
+      <h2>📲 اعلان فوری در تلگرام (اختیاری)</h2>
+      <label class="inline-check">
+        <input type="checkbox" id="telegramEnabled" />
+        <span>ارسال هشدارهای حضور و غیاب و کوئیز به تلگرام</span>
+      </label>
+      <div class="grid-2">
+        <label>
+          توکن ربات تلگرام (Bot Token)
+          <input type="password" id="telegramBotToken" dir="ltr" placeholder="123456:ABC..." />
+        </label>
+        <label>
+          شناسه چت (Chat ID)
+          <input type="text" id="telegramChatId" dir="ltr" placeholder="مثلاً 123456789" />
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>🎯 سلکتورهای سفارشی DOM (اختیاری)</h2>
+      <p class="hint">اگر اسکای‌روم ساختار صفحه را تغییر داد، از دکمه «تنظیم المان چت» داخل صفحه استفاده کنید تا خودکار پر شوند.</p>
+      <div class="grid-3">
+        <label>
+          کادر پیام‌ها
+          <input type="text" id="selChatContainer" dir="ltr" />
+        </label>
+        <label>
+          کادر تایپ پیام
+          <input type="text" id="selChatInput" dir="ltr" />
+        </label>
+        <label>
+          دکمه ارسال
+          <input type="text" id="selSendButton" dir="ltr" />
+        </label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="save-btn" class="btn primary">💾 ذخیره تنظیمات</button>
+      <button id="reset-btn" class="btn danger">بازگردانی پیش‌فرض</button>
+      <button id="clear-logs-btn" class="btn secondary">پاک کردن تاریخچه چت</button>
+      <span id="save-status"></span>
+    </div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

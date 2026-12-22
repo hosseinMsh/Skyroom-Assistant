@@ -1,0 +1,158 @@
+#sca-hud {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 2147483640;
+  font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+  direction: rtl;
+  color: #f8fafc;
+  user-select: none;
+}
+
+#sca-hud .sca-pill {
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  width: 270px;
+  overflow: hidden;
+  transition: width 0.2s ease;
+}
+
+#sca-hud.collapsed .sca-pill {
+  width: auto;
+}
+
+#sca-hud .sca-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  background: linear-gradient(135deg, #4f46e5, #3730a3);
+  cursor: move;
+  gap: 8px;
+}
+
+#sca-hud .sca-title {
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#sca-hud .sca-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+#sca-hud .sca-dot.rec {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: scaPulse 1s infinite;
+}
+
+@keyframes scaPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+#sca-hud .sca-collapse-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border: none;
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+#sca-hud .sca-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+}
+
+#sca-hud.collapsed .sca-body {
+  display: none;
+}
+
+#sca-hud .sca-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#sca-hud .sca-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  color: #fff;
+  background: #334155;
+  transition: background 0.15s ease;
+  flex: 1;
+}
+
+#sca-hud .sca-btn:hover {
+  background: #475569;
+}
+
+#sca-hud .sca-btn.primary {
+  background: #4f46e5;
+}
+
+#sca-hud .sca-btn.danger {
+  background: #dc2626;
+}
+
+#sca-hud .sca-btn.success {
+  background: #16a34a;
+}
+
+#sca-hud .sca-status-text {
+  font-size: 11px;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.85);
+  border-radius: 8px;
+  padding: 6px 8px;
+  line-height: 1.5;
+}
+
+#sca-hud .sca-draft-box {
+  background: rgba(79, 70, 229, 0.16);
+  border: 1px solid rgba(129, 140, 248, 0.5);
+  border-radius: 8px;
+  padding: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#sca-hud .sca-draft-box.visible {
+  display: flex;
+}
+
+#sca-hud .sca-draft-text {
+  font-size: 11px;
+  color: #e0e7ff;
+  line-height: 1.5;
+  user-select: text;
+}
+
+.sca-picker-highlight {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 2px !important;
+  cursor: crosshair !important;
+}

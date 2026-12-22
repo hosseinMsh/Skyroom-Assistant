@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+._*
+
+# Chrome extension packaging / keys
+*.zip
+*.crx
+*.pem
+
+# Local secrets & environment
+.env
+.env.*
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Optional local tooling
+node_modules/
